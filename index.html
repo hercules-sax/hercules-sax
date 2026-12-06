@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hercules Saxophone | Live Saxophone</title>
-    <meta name="google-site-verification" content="vveoJUUwzQTs9h3iopZjSEt9l8fjc_7a9K2Z81AgLq0" />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -29,12 +28,25 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ΣΤΑΘΕΡΟ ΦΟΝΤΟ ΓΙΑ LAPTOP ΚΑΙ ΚΙΝΗΤΟ ΧΩΡΙΣ ΝΑ ΠΑΡΑΜΟΡΦΩΝΕΤΑΙ */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
             background-image: linear-gradient(rgba(10, 10, 12, 0.45), rgba(10, 10, 12, 0.62)), 
-                              url('hercules.tiff');
+                              url('hercules.jpg');
             background-size: cover;
             background-position: center top;
-            background-attachment: fixed;
             background-repeat: no-repeat;
+            pointer-events: none;
         }
 
         h1, h2, h3 {
@@ -62,6 +74,7 @@
             text-decoration: none;
             letter-spacing: 2px;
             cursor: pointer;
+            white-space: nowrap;
         }
 
         .nav-links {
@@ -77,6 +90,7 @@
             text-transform: uppercase;
             transition: color 0.3s;
             cursor: pointer;
+            white-space: nowrap;
         }
 
         .nav-links a:hover {
@@ -157,6 +171,7 @@
             transition: all 0.3s ease;
             cursor: pointer;
             border: none;
+            font-size: 0.95rem;
         }
 
         .btn:hover {
@@ -177,7 +192,7 @@
         }
 
         .about-box {
-            max-width: 90%;
+            max-width: 850px;
             margin: 0 auto;
             background: rgba(20, 20, 25, 0.65);
             backdrop-filter: blur(10px);
@@ -393,6 +408,7 @@
             justify-content: space-between;
             align-items: center;
             font-size: 1.05rem;
+            gap: 12px;
         }
 
         .faq-item summary::-webkit-details-marker {
@@ -403,6 +419,7 @@
             content: '+';
             color: var(--gold);
             font-size: 1.5rem;
+            flex-shrink: 0;
         }
 
         .faq-item[open] summary::after {
@@ -501,6 +518,7 @@
             font-size: 0.92rem;
             color: #fff;
             transition: transform 0.2s, opacity 0.2s;
+            word-break: break-word;
         }
 
         .contact-option-btn:hover {
@@ -585,24 +603,130 @@
             text-decoration: none;
         }
 
+        /* ΡΥΘΜΙΣΕΙΣ ΑΠΟΚΛΕΙΣΤΙΚΑ ΓΙΑ ΚΙΝΗΤΑ (ΔΕΝ ΕΠΗΡΕΑΖΟΥΝ ΤΟ LAPTOP) */
         @media (max-width: 768px) {
-            body {
-                background-attachment: scroll;
+            body::before {
+                background-position: 50% 15%;
             }
-            .hero h1 {
-                font-size: 2.3rem;
+
+            nav {
+                padding: 14px 4%;
             }
+
+            .logo {
+                font-size: 1.05rem;
+                letter-spacing: 1px;
+            }
+
             .nav-links {
-                gap: 12px;
+                gap: 10px;
             }
+
             .nav-links a {
-                font-size: 0.75rem;
+                font-size: 0.72rem;
             }
+
             .hide-mobile {
                 display: none;
             }
+
+            .hero {
+                padding: 80px 18px 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.1rem;
+                line-height: 1.2;
+            }
+
+            .hero p {
+                font-size: 0.98rem;
+                margin-bottom: 24px;
+            }
+
+            .btn {
+                padding: 12px 24px;
+                font-size: 0.82rem;
+                letter-spacing: 0.5px;
+            }
+
             section {
-                padding: 60px 5%;
+                padding: 50px 5%;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 28px;
+            }
+
+            .about-box {
+                padding: 25px 18px;
+            }
+
+            .about-box p {
+                font-size: 0.95rem;
+            }
+
+            .style-tag {
+                font-size: 0.7rem;
+                padding: 5px 12px;
+            }
+
+            .card {
+                padding: 24px 20px;
+            }
+
+            .card h3 {
+                font-size: 1.25rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .faq-item summary {
+                padding: 16px 18px;
+                font-size: 0.95rem;
+            }
+
+            .faq-answer {
+                padding: 12px 18px 18px;
+                font-size: 0.88rem;
+            }
+
+            .contact-modal-box {
+                padding: 28px 18px;
+            }
+
+            .contact-modal-box h3 {
+                font-size: 1.35rem;
+            }
+
+            .contact-option-btn {
+                padding: 11px 14px;
+                font-size: 0.8rem;
+            }
+
+            .floating-socials {
+                bottom: 16px;
+                right: 14px;
+                gap: 8px;
+            }
+
+            .float-btn {
+                width: 40px;
+                height: 40px;
+            }
+
+            .float-btn svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            footer {
+                font-size: 0.8rem;
+                padding: 24px 12px;
             }
         }
     </style>
@@ -667,17 +791,17 @@
         <section id="gallery">
             <h2 class="section-title">Live Moments</h2>
             <div class="gallery-grid">
-                <div class="gallery-item" onclick="openLightbox('live1.png')">
-                    <img src="live1.png" alt="Hercules Saxophone Live 1" onerror="this.src='https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=600&q=80'">
+                <div class="gallery-item" onclick="openLightbox('live1.jpg')">
+                    <img src="live1.jpg" alt="Hercules Saxophone Live 1" onerror="this.src='https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=600&q=80'">
                 </div>
-                <div class="gallery-item" onclick="openLightbox('live2.tiff')">
-                    <img src="live2.tiff" alt="Hercules Saxophone Live 2" onerror="this.src='https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?auto=format&fit=crop&w=600&q=80'">
+                <div class="gallery-item" onclick="openLightbox('live2.jpg')">
+                    <img src="live2.jpg" alt="Hercules Saxophone Live 2" onerror="this.src='https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?auto=format&fit=crop&w=600&q=80'">
                 </div>
-                <div class="gallery-item" onclick="openLightbox('live3.tiff')">
-                    <img src="live3.tiff" alt="Hercules Saxophone Live 3" onerror="this.src='https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80'">
+                <div class="gallery-item" onclick="openLightbox('live3.jpg')">
+                    <img src="live3.jpg" alt="Hercules Saxophone Live 3" onerror="this.src='https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80'">
                 </div>
-                <div class="gallery-item" onclick="openLightbox('live4.tiff')">
-                    <img src="live4.tiff" alt="Hercules Saxophone Live 4" onerror="this.src='https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=600&q=80'">
+                <div class="gallery-item" onclick="openLightbox('live4.jpg')">
+                    <img src="live4.jpg" alt="Hercules Saxophone Live 4" onerror="this.src='https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=600&q=80'">
                 </div>
             </div>
         </section>
@@ -687,13 +811,13 @@
 
             <div class="reels-grid">
                 <div class="reel-box">
-                    <video class="sax-reel" src="reel1.mp4" controls playsinline preload="auto"></video>
+                    <video class="sax-reel" src="reel1.mp4" controls playsinline preload="metadata"></video>
                 </div>
                 <div class="reel-box">
-                    <video class="sax-reel" src="reel2.mp4" controls playsinline preload="auto"></video>
+                    <video class="sax-reel" src="reel2.mp4" controls playsinline preload="metadata"></video>
                 </div>
                 <div class="reel-box">
-                    <video class="sax-reel" src="reel3.mp4" controls playsinline preload="auto"></video>
+                    <video class="sax-reel" src="reel3.mp4" controls playsinline preload="metadata"></video>
                 </div>
             </div>
 
@@ -882,13 +1006,11 @@
 
         reels.forEach(video => {
             video.addEventListener('play', () => {
-                // Αν το βίντεο είχε σταματήσει αυτόματα επειδή έπαιξε άλλο, ξεκινάει από την αρχή
                 if (wasAutoPaused.get(video)) {
                     video.currentTime = 0;
                     wasAutoPaused.set(video, false);
                 }
 
-                // Παύση σε όλα τα υπόλοιπα Reels (άμεσα, χωρίς reload)
                 reels.forEach(other => {
                     if (other !== video && !other.paused) {
                         wasAutoPaused.set(other, true);
@@ -896,13 +1018,11 @@
                     }
                 });
 
-                // Παύση και στο YouTube αν έπαιζε
                 if (ytPlayer) {
                     ytPlayer.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
                 }
             });
 
-            // Αν πατήσεις εσύ χειροκίνητα pause, δεν μηδενίζει τον χρόνο
             video.addEventListener('pause', () => {
                 if (!wasAutoPaused.get(video)) {
                     wasAutoPaused.set(video, false);
@@ -910,7 +1030,6 @@
             });
         });
 
-        // Όταν πατηθεί το YouTube, κάνει άμεσο pause σε όποιο Reel παίζει
         window.addEventListener('blur', () => {
             setTimeout(() => {
                 if (document.activeElement === ytPlayer) {
