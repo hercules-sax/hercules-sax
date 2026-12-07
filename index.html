@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hercules Saxophone | Live Saxophone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-wrapper">
+        <img src="hercules.jpg" alt="Hercules Saxophone Background" fetchpriority="high">
+        <div class="bg-overlay"></div>
+    </div>
+
+    <nav>
+        <a onclick="openSlide('home-slide')" class="logo">HERCULES SAX</a>
+        <ul class="nav-links">
+            <li><a onclick="openSlide('home-slide')" id="nav-home" data-i18n="navHome">Αρχική</a></li>
+            <li class="hide-mobile"><a onclick="goToSection('about')" data-i18n="navBio">Βιογραφικό</a></li>
+            <li class="hide-mobile"><a onclick="goToSection('services')" data-i18n="navServices">Υπηρεσίες</a></li>
+            <li class="hide-mobile"><a onclick="goToSection('gallery')" data-i18n="navGallery">Gallery</a></li>
+            <li class="hide-mobile"><a onclick="goToSection('media')" data-i18n="navVideos">Βίντεο</a></li>
+            <li class="hide-mobile"><a onclick="goToSection('faq')" data-i18n="navFaq">Ερωτήσεις</a></li>
+            <li><a onclick="openContactModal()" id="nav-booking" data-i18n="navContact">Επικοινωνία</a></li>
+            <li><button onclick="toggleLanguage()" id="lang-toggle" class="lang-btn" title="Switch Language">EN</button></li>
+        </ul>
+    </nav>
+
+    <main id="home-slide" class="slide-view active">
+        <header class="hero">
+            <h1 class="hero-anim-1">Hercules Saxophone</h1>
+            <p class="hero-anim-2" data-i18n="heroDesc">Live Saxophone performances για cocktail bars, γάμους, ιδιωτικά πάρτι και ξεχωριστές βραδιές.</p>
+            <button onclick="openContactModal()" class="btn hero-anim-3" data-i18n="heroBtn">Κλείσε Ημερομηνία</button>
+        </header>
+
+        <section id="about" class="reveal">
+            <h2 class="section-title" data-i18n="bioTitle">Σχετικά & Ρεπερτόριο</h2>
+            <div class="about-box">
+                <span class="bio-subtitle" data-i18n="bioSubtitle">Ηρακλής Νταβέλης • Saxophone Artist</span>
+                    <p data-i18n="bioText">Με πάθος για τον ζωντανό ήχο και τον αυτοσχεδιασμό, το σαξόφωνο έρχεται να δώσει ξεχωριστή ενέργεια και ατμόσφαιρα σε κάθε εκδήλωση — από ατμοσφαιρικά cocktail evenings μέχρι δυναμικά DJ sets.</p>                <div class="tags-container">
+                    <span class="style-tag">Deep & Afro House</span>
+                    <span class="style-tag">Lounge & Chill-Out</span>
+                    <span class="style-tag">Nu-Disco & Funk</span>
+                    <span class="style-tag">Smooth Jazz & Soul</span>
+                    <span class="style-tag">Wedding Classics</span>
+                </div>
+                <div class="venues-list">
+                    <strong data-i18n="venuesTitle">Ενδεικτικές Συνεργασίες & Χώροι</strong>
+                    <span data-i18n="venuesText">Cocktail Bars • Beach Bars • Κτήματα Εκδηλώσεων • Private Villas & Yachts</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="reveal">
+            <h2 class="section-title" data-i18n="servicesTitle">Τι Αναλαμβάνω</h2>
+            <div class="services-grid">
+                <div class="card">
+                    <h3 data-i18n="srv1Title">DJ + Sax Live Sets</h3>
+                    <p data-i18n="srv1Desc">Ενέργεια και ρυθμός με house, lounge και mainstream επιλογές δίπλα σε DJ.</p>
+                </div>
+                <div class="card">
+                    <h3 data-i18n="srv2Title">Γάμοι & Εκδηλώσεις</h3>
+                    <p data-i18n="srv2Desc">Ατμοσφαιρική μουσική για την υποδοχή, το δείπνο ή το πάρτι της εκδήλωσής σας.</p>
+                </div>
+                <div class="card">
+                    <h3 data-i18n="srv3Title">Cocktail & Wine Bars</h3>
+                    <p data-i18n="srv3Desc">Jazz, soul και chill-out μελωδίες που απογειώνουν την εμπειρία του μαγαζιού.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="reveal">
+            <h2 class="section-title">Live Moments</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox('live1.jpg')">
+                    <img src="live1.jpg" loading="lazy" alt="Hercules Saxophone Live 1" onerror="this.src='https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=600&q=80'">
+                </div>
+                <div class="gallery-item" onclick="openLightbox('live2.jpg')">
+                    <img src="live2.jpg" loading="lazy" alt="Hercules Saxophone Live 2" onerror="this.src='https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?auto=format&fit=crop&w=600&q=80'">
+                </div>
+                <div class="gallery-item" onclick="openLightbox('live3.jpg')">
+                    <img src="live3.jpg" loading="lazy" alt="Hercules Saxophone Live 3" onerror="this.src='https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80'">
+                </div>
+                <div class="gallery-item" onclick="openLightbox('live4.jpg')">
+                    <img src="live4.jpg" loading="lazy" alt="Hercules Saxophone Live 4" onerror="this.src='https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=600&q=80'">
+                </div>
+            </div>
+        </section>
+
+        <section id="media" class="reveal">
+            <h2 class="section-title" data-i18n="mediaTitle">Άκουσέ με Live</h2>
+
+            <div class="reels-grid">
+                <div class="reel-box">
+                    <video class="sax-reel" src="reel1.mp4" controls playsinline preload="none" poster="live1.jpg"></video>
+                </div>
+                <div class="reel-box">
+                    <video class="sax-reel" src="reel2.mp4" controls playsinline preload="none" poster="live2.jpg"></video>
+                </div>
+                <div class="reel-box">
+                    <video class="sax-reel" src="reel3.mp4" controls playsinline preload="none" poster="live3.jpg"></video>
+                </div>
+            </div>
+
+            <div class="video-container">
+                <iframe id="yt-player" loading="lazy" src="https://www.youtube.com/embed/_fWtAF8Wpo0?enablejsapi=1" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <section id="faq" class="reveal">
+            <h2 class="section-title" data-i18n="faqTitle">Συχνές Ερωτήσεις</h2>
+            <div class="faq-container">
+                <details class="faq-item">
+                    <summary data-i18n="faq1Q">Χρειάζεται να διαθέτει ο χώρος ηχητικό εξοπλισμό;</summary>
+                    <div class="faq-answer" data-i18n="faq1A">
+                        Αν υπάρχει ήδη DJ ή ηχητική εγκατάσταση στον χώρο, συνδέομαι απευθείας στην κονσόλα. Για μικρότερες ιδιωτικές εκδηλώσεις χωρίς DJ, υπάρχει δυνατότητα κάλυψης με δικό μου αυτόνομο ηχητικό εξοπλισμό.
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary data-i18n="faq2Q">Πόση ώρα διαρκεί ένα Live Saxophone πρόγραμμα;</summary>
+                    <div class="faq-answer" data-i18n="faq2A">
+                        Η διάρκεια προσαρμόζεται ανάλογα με το ύφος της βραδιάς — συνήθως κυμαίνεται από 1,5 έως 3 ώρες (είτε συνεχόμενα είτε χωρισμένο σε 2-3 δυναμικά sets).
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary data-i18n="faq3Q">Αναλαμβάνετε εμφανίσεις και εκτός έδρας;</summary>
+                    <div class="faq-answer" data-i18n="faq3A">
+                        Φυσικά! Υπάρχει διαθεσιμότητα για ταξίδια σε όλη την Ελλάδα και τα νησιά για γάμους, beach bars και ξεχωριστά events, κατόπιν έγκαιρης συνεννόησης.
+                    </div>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="Photo zoom">
+    </div>
+
+    <div id="contact-modal" class="contact-modal">
+        <div id="contact-modal-box" class="contact-modal-box">
+            <button type="button" class="contact-modal-close" onclick="closeContactModal()" aria-label="Κλείσιμο">&times;</button>
+            <h3 data-i18n="modalTitle">Αίτημα Κράτησης</h3>
+            <p data-i18n="modalSubtitle">Συμπλήρωσε τα στοιχεία σου και θα επικοινωνήσω μαζί σου άμεσα:</p>
+
+            <form id="booking-form" class="booking-form" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="3e51f19b-eff4-4926-b9c7-c7106a283dac">
+                <input type="hidden" name="subject" value="Νέο Αίτημα Κράτησης - Hercules Saxophone">
+                <input type="hidden" name="from_name" value="Hercules Saxophone Website">
+
+                <input type="text" name="name" required data-i18n-placeholder="phName" placeholder="Ονοματεπώνυμο *">
+                <input type="tel" name="phone" required data-i18n-placeholder="phPhone" placeholder="Τηλέφωνο (Viber / WhatsApp) *">
+                <input type="email" name="email" data-i18n-placeholder="phEmail" placeholder="Email (προαιρετικό)">
+
+                <div class="form-row">
+                    <input type="date" name="event_date" required title="Ημερομηνία Εκδήλωσης">
+                    <select name="event_type" required>
+                        <option value="" disabled selected data-i18n="optEventDefault">Είδος Εκδήλωσης *</option>
+                        <option value="Γάμος / Δεξίωση" data-i18n="optWedding">Γάμος / Δεξίωση</option>
+                        <option value="Cocktail / Beach Bar" data-i18n="optBar">Cocktail / Beach Bar</option>
+                        <option value="Ιδιωτικό Πάρτι / Event" data-i18n="optParty">Ιδιωτικό Πάρτι / Event</option>
+                        <option value="Άλλο" data-i18n="optOther">Άλλο</option>
+                    </select>
+                </div>
+
+                <textarea name="message" rows="2" data-i18n-placeholder="phMsg" placeholder="Πόλη / Χώρος ή λίγα λόγια για τη βραδιά..."></textarea>
+
+                <button type="submit" id="booking-submit-btn" class="btn submit-btn" data-i18n="btnSendRequest">Αποστολή Αιτήματος</button>
+                <div id="booking-status" class="booking-status"></div>
+            </form>
+
+            <div class="direct-contact-divider">
+                <span data-i18n="orDirect">ή επικοινώνησε απευθείας</span>
+            </div>
+
+            <div class="quick-links-row">
+                <a href="tel:+306974818757" class="quick-pill pill-phone">📞 +30 6974818757</a>
+                <a href="https://instagram.com/hercules__sax" target="_blank" class="quick-pill pill-insta">📸 Instagram</a>
+                <a href="https://www.facebook.com/profile.php?id=100065071819639" target="_blank" class="quick-pill pill-fb">📘 Facebook</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="floating-socials">
+        <a href="https://instagram.com/hercules__sax" target="_blank" class="float-btn float-instagram" title="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=100065071819639" target="_blank" class="float-btn float-facebook" title="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+        </a>
+    </div>
+
+    <footer>
+        <p>© 2026 Hercules Saxophone - Saxophone Artist<br>
+        <span data-i18n="footerTel">Τηλ:</span> <a href="tel:+306974818757">+30 6974818757</a> | Email: <a href="mailto:davelisiraklis@gmail.com">davelisiraklis@gmail.com</a> | Instagram: <a href="https://instagram.com/hercules__sax" target="_blank">@hercules__sax</a> | Facebook: <a href="https://www.facebook.com/profile.php?id=100065071819639" target="_blank" data-i18n="footerFbName">Ηρακλής Νταβέλης</a></p>
+    </footer>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
